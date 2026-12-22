@@ -1,0 +1,158 @@
+skill,category,aliases
+Python,Programming language,python3
+R,Programming language,RStudio|R programming
+SQL,Programming language,T-SQL|TSQL|PL/SQL|PLSQL
+Java,Programming language,
+JavaScript,Programming language,
+TypeScript,Programming language,
+Scala,Programming language,
+C++,Programming language,
+C#,Programming language,
+Go,Programming language,Golang
+Rust,Programming language,
+MATLAB,Programming language,
+SAS,Programming language,
+Bash,Programming language,shell scripting|shell scripts
+VBA,Programming language,
+Pandas,Python library,
+NumPy,Python library,
+SciPy,Python library,
+PySpark,Python library,
+Polars,Python library,
+Matplotlib,Python library,
+Seaborn,Python library,
+Plotly,Python library,
+Streamlit,Python library,
+FastAPI,Python library,
+Flask,Python library,
+Django,Python library,
+scikit-learn,Machine learning library,sklearn|scikit learn|scikitlearn
+TensorFlow,Machine learning library,tensor flow
+PyTorch,Machine learning library,
+Keras,Machine learning library,
+XGBoost,Machine learning library,
+LightGBM,Machine learning library,
+CatBoost,Machine learning library,
+Hugging Face,Machine learning library,HuggingFace
+spaCy,Machine learning library,
+NLTK,Machine learning library,
+OpenCV,Machine learning library,
+JAX,Machine learning library,
+Machine learning,Machine learning,ML
+Deep learning,Machine learning,neural networks|neural network
+NLP,Machine learning,natural language processing
+Computer vision,Machine learning,
+Reinforcement learning,Machine learning,
+Recommender systems,Machine learning,recommendation systems|recommendation engines|recommender system
+Time series,Machine learning,time-series
+Forecasting,Machine learning,
+Feature engineering,Machine learning,
+Anomaly detection,Machine learning,
+Generative AI,Generative AI,GenAI|Gen AI|Gen-AI
+LLMs,Generative AI,LLM|large language models|large language model
+RAG,Generative AI,retrieval-augmented generation|retrieval augmented generation
+Prompt engineering,Generative AI,
+Fine-tuning,Generative AI,fine tuning|finetuning
+AI agents,Generative AI,agentic AI|agentic
+LangChain,Generative AI,
+LangGraph,Generative AI,
+LlamaIndex,Generative AI,
+Vector databases,Generative AI,vector database|vector DB|Pinecone|Weaviate|pgvector
+Statistics,Statistics,statistical analysis|statistical modeling|statistical modelling
+Hypothesis testing,Statistics,
+A/B testing,Statistics,AB testing|A/B tests|A/B test
+Experimentation,Statistics,experimental design|experiment design
+Causal inference,Statistics,
+Regression,Statistics,
+Predictive modelling,Statistics,predictive modeling|predictive models|predictive analytics
+Optimisation,Statistics,optimization algorithms|operations research
+PostgreSQL,Database,Postgres
+MySQL,Database,
+SQL Server,Database,MSSQL|MS SQL
+Oracle,Database,Oracle Database
+MongoDB,Database,
+Redis,Database,
+Cassandra,Database,
+Elasticsearch,Database,Elastic Search
+DynamoDB,Database,
+NoSQL,Database,
+ClickHouse,Database,
+Snowflake,Data warehouse,
+BigQuery,Data warehouse,Big Query
+Redshift,Data warehouse,
+Databricks,Data warehouse,
+Azure Synapse,Data warehouse,Synapse
+Microsoft Fabric,Data warehouse,
+Delta Lake,Data warehouse,
+Apache Iceberg,Data warehouse,Iceberg
+Data warehousing,Data warehouse,data warehouse|data warehouses
+Data lake,Data warehouse,data lakes|lakehouse
+Spark,Data engineering,Apache Spark
+Hadoop,Data engineering,
+Hive,Data engineering,
+Kafka,Data engineering,Apache Kafka
+Flink,Data engineering,Apache Flink
+Airflow,Data engineering,Apache Airflow
+Dagster,Data engineering,
+dbt,Data engineering,
+ETL,Data engineering,ELT|ETL/ELT
+Azure Data Factory,Data engineering,ADF
+AWS Glue,Data engineering,
+Informatica,Data engineering,
+Talend,Data engineering,
+SSIS,Data engineering,
+Data pipelines,Data engineering,data pipeline
+Data modelling,Data engineering,data modeling|data models|dimensional modeling|dimensional modelling
+Data quality,Data management,
+Data governance,Data management,
+Data cleaning,Data management,data cleansing|data wrangling
+Master data management,Data management,MDM
+Collibra,Data management,
+Power BI,BI and visualisation,PowerBI|Power-BI
+Tableau,BI and visualisation,
+Looker,BI and visualisation,LookML
+Looker Studio,BI and visualisation,Google Data Studio
+Qlik,BI and visualisation,QlikView|Qlik Sense
+SSRS,BI and visualisation,
+Metabase,BI and visualisation,
+DAX,BI and visualisation,
+Power Query,BI and visualisation,
+Data visualisation,BI and visualisation,data visualization|data visualizations|data visualisations
+Dashboards,BI and visualisation,dashboard|dashboarding
+Excel,BI and visualisation,Microsoft Excel|MS Excel
+Google Analytics,Product analytics,GA4
+Amplitude,Product analytics,
+Mixpanel,Product analytics,
+AWS,Cloud,Amazon Web Services
+Azure,Cloud,Microsoft Azure
+Google Cloud,Cloud,GCP|Google Cloud Platform
+SageMaker,Cloud,
+Azure Machine Learning,Cloud,Azure ML
+Vertex AI,Cloud,
+Amazon Bedrock,Cloud,AWS Bedrock|Bedrock
+Azure OpenAI,Cloud,
+Docker,DevOps and MLOps,
+Kubernetes,DevOps and MLOps,K8s
+Terraform,DevOps and MLOps,
+CI/CD,DevOps and MLOps,CICD|continuous integration
+Jenkins,DevOps and MLOps,
+GitHub Actions,DevOps and MLOps,
+Git,DevOps and MLOps,GitHub|GitLab
+Linux,DevOps and MLOps,
+MLOps,DevOps and MLOps,LLMOps
+MLflow,DevOps and MLOps,
+Kubeflow,DevOps and MLOps,
+Model deployment,DevOps and MLOps,model serving|deploying models
+Model monitoring,DevOps and MLOps,
+REST APIs,Software engineering,REST API|RESTful|RESTful APIs
+GraphQL,Software engineering,
+Microservices,Software engineering,microservice
+Unit testing,Software engineering,unit tests
+React,Software engineering,ReactJS|React.js
+Node.js,Software engineering,NodeJS
+Agile,Ways of working,Scrum
+Jira,Ways of working,
+Stakeholder management,Ways of working,stakeholder engagement
+SAP,Enterprise software,
+Salesforce,Enterprise software,
+Arabic,Language,
