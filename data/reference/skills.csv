@@ -4,6 +4,8 @@ R,Programming language,RStudio|R programming
 SQL,Programming language,T-SQL|TSQL|PL/SQL|PLSQL
 Java,Programming language,
 JavaScript,Programming language,
+HTML,Programming language,HTML5
+CSS,Programming language,CSS3
 TypeScript,Programming language,
 Scala,Programming language,
 C++,Programming language,
@@ -47,6 +49,12 @@ Recommender systems,Machine learning,recommendation systems|recommendation engin
 Time series,Machine learning,time-series
 Forecasting,Machine learning,
 Feature engineering,Machine learning,
+Random forest,Machine learning,random forests
+CNN,Machine learning,CNNs|convolutional neural network|convolutional neural networks
+YOLO,Machine learning,
+Model evaluation,Machine learning,
+Exploratory data analysis,Machine learning,EDA
+CRISP-DM,Ways of working,
 Anomaly detection,Machine learning,
 Generative AI,Generative AI,GenAI|Gen AI|Gen-AI
 LLMs,Generative AI,LLM|large language models|large language model
@@ -58,7 +66,7 @@ LangChain,Generative AI,
 LangGraph,Generative AI,
 LlamaIndex,Generative AI,
 Vector databases,Generative AI,vector database|vector DB|Pinecone|Weaviate|pgvector
-Statistics,Statistics,statistical analysis|statistical modeling|statistical modelling
+Statistics,Statistics,statistical analysis|statistical data analysis|statistical techniques|statistical methods|statistical modeling|statistical modelling
 Hypothesis testing,Statistics,
 A/B testing,Statistics,AB testing|A/B tests|A/B test
 Experimentation,Statistics,experimental design|experiment design
@@ -105,7 +113,7 @@ Data pipelines,Data engineering,data pipeline
 Data modelling,Data engineering,data modeling|data models|dimensional modeling|dimensional modelling
 Data quality,Data management,
 Data governance,Data management,
-Data cleaning,Data management,data cleansing|data wrangling
+Data cleaning,Data management,data cleansing|data wrangling|data preprocessing|data pre-processing
 Master data management,Data management,MDM
 Collibra,Data management,
 Power BI,BI and visualisation,PowerBI|Power-BI
