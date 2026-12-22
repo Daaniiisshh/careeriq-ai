@@ -15,7 +15,8 @@ employers ask for most, and the collected UAE jobs closest to the CV.
 Known limits:
 
 - Skills outside `skills.csv` are not seen.
-- "Power BI or Tableau" counts as two skills, so knowing one still shows the other as missing.
+- "Power BI or Tableau" is met by either skill, but only when the two names, as written in
+  `skills.csv`, stand on each side of "or". Longer lists and other spellings are not covered.
 - A skill counts wherever it is named, whatever the level or years of experience.
 - The list of closest jobs compares skills only and ignores seniority.
 

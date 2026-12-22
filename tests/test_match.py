@@ -59,3 +59,11 @@ def test_rank_jobs(jobs):
 
 def test_skill_demand(jobs):
     assert skill_demand(jobs)["A"] == 3
+
+
+def test_one_of_two_alternatives_is_enough(extractor):
+    assert match("SQL", "Python or SQL", extractor).score == 100
+
+
+def test_both_alternatives_are_missing_when_the_cv_has_neither(extractor):
+    assert match("Docker", "Python or SQL", extractor).required_missing == ["Python", "SQL"]
