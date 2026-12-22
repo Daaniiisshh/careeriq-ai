@@ -1,0 +1,26 @@
+[server]
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+font = "'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif"
+headingFont = "'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif"
+baseRadius = "0.75rem"
+
+[theme.light]
+primaryColor = "#0f766e"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f5f5"
+textColor = "#0a0a0b"
+
+[theme.dark]
+primaryColor = "#2dd4bf"
+backgroundColor = "#0a0a0b"
+secondaryBackgroundColor = "#18191b"
+textColor = "#fafafa"

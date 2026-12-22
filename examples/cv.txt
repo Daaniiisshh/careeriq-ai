@@ -1,0 +1,19 @@
+Sample CV (not a real person)
+
+Junior data analyst, Dubai
+
+SUMMARY
+Data analyst with one year of experience in retail reporting, now studying for a Master's in Data Science and AI.
+
+EXPERIENCE
+Data Analyst Intern, retail company
+- Wrote SQL queries in PostgreSQL to report weekly sales for 40 stores
+- Built Power BI dashboards used by three regional managers
+- Cleaned and joined sales data in Python with Pandas
+
+PROJECTS
+- Customer churn model: scikit-learn, XGBoost, feature engineering
+- Demand forecasting on public retail data
+
+SKILLS
+Python, SQL, Pandas, NumPy, scikit-learn, Power BI, Excel, Git, statistics, machine learning

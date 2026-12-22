@@ -1,0 +1,2 @@
+# Streamlit Community Cloud installs from this file. The packages are listed in pyproject.toml.
+-e .

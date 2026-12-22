@@ -80,7 +80,7 @@ def clean(raw: pd.DataFrame, extractor: SkillExtractor) -> pd.DataFrame:
     from_title = pd.Series(
         [first_match(SENIORITY, title, "Not stated") for title in jobs["title"]], index=jobs.index
     )
-    jobs["seniority"] = jobs["seniority"].fillna(from_title)
+    jobs["seniority"] = jobs["seniority"].astype("string").fillna(from_title)
     from_text = pd.Series(
         [min_years(text) for text in jobs["description"]], index=jobs.index, dtype="Float64"
     )

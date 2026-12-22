@@ -1,0 +1,17 @@
+Data Scientist, Dubai (sample advert)
+
+About the role
+You will build models that help our operations team plan deliveries across the UAE.
+
+Requirements
+- Strong Python and SQL
+- Machine learning with scikit-learn or XGBoost
+- Statistics and A/B testing
+- Experience with Spark and Airflow
+- Dashboards in Power BI or Tableau
+- Git
+
+Nice to have
+- Docker
+- AWS
+- Time series forecasting
