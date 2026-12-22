@@ -54,10 +54,27 @@ def split_job_skills(description: str, extractor: SkillExtractor) -> tuple[set[s
     return required_skills, set(extractor.extract("\n".join(optional))) - required_skills
 
 
+def drop_covered(skills: set[str], has: set[str], description: str) -> set[str]:
+    """Drop "Power BI" when the advert says "Power BI or Tableau" and the CV has Tableau."""
+    text = " ".join(description.lower().split())
+    kept = set()
+    for skill in skills:
+        covered = False
+        for other in has - {skill}:
+            for pair in (f"{skill} or {other}", f"{other} or {skill}"):
+                if re.search(rf"(?<!\w){re.escape(pair.lower())}(?!\w)", text):
+                    covered = True
+        if skill in has or not covered:
+            kept.add(skill)
+    return kept
+
+
 def match(resume: str, description: str, extractor: SkillExtractor) -> Match | None:
     """Compare the two texts. Returns None when the job description names no known skill."""
     has = set(extractor.extract(resume))
     required, optional = split_job_skills(description, extractor)
+    required = drop_covered(required, has, description)
+    optional = drop_covered(optional, has, description)
     if not required and not optional:
         return None
     total = len(required) + OPTIONAL_WEIGHT * len(optional)
