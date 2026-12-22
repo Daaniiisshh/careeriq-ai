@@ -23,6 +23,12 @@ HEADING = re.compile(
     re.IGNORECASE,
 )
 
+# What may stand between two skills in one list. "and" is left out, as it asks for both.
+LIST_GAP = re.compile(r"\s*(,|/|,?\s*(and/)?or)\s*", re.IGNORECASE)
+OR = re.compile(r"\bor\b", re.IGNORECASE)
+OR_MORE = re.compile(r"\s*,?\s*or\b", re.IGNORECASE)
+EXAMPLES = re.compile(r"\b(e\.?g\.?|for example)[\s,:]*$", re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class Match:
@@ -54,27 +60,47 @@ def split_job_skills(description: str, extractor: SkillExtractor) -> tuple[set[s
     return required_skills, set(extractor.extract("\n".join(optional))) - required_skills
 
 
-def drop_covered(skills: set[str], has: set[str], description: str) -> set[str]:
-    """Drop "Power BI" when the advert says "Power BI or Tableau" and the CV has Tableau."""
-    text = " ".join(description.lower().split())
-    kept = set()
-    for skill in skills:
-        covered = False
-        for other in has - {skill}:
-            for pair in (f"{skill} or {other}", f"{other} or {skill}"):
-                if re.search(rf"(?<!\w){re.escape(pair.lower())}(?!\w)", text):
-                    covered = True
-        if skill in has or not covered:
-            kept.add(skill)
-    return kept
+def drop_covered(
+    skills: set[str], has: set[str], description: str, extractor: SkillExtractor
+) -> set[str]:
+    """Drop skills the CV does not need, because it has another one from the same list.
+
+    "Excel, SQL, Python or R" and "BI tools (e.g. Tableau, Power BI)" each ask for one of the
+    skills named. A skill that the advert also asks for elsewhere is kept.
+    """
+    covered, needed = set(), set()
+    for line in description.splitlines():
+        for group, is_choice in _skill_lists(line, extractor):
+            (covered if is_choice and group & has else needed).update(group)
+    return skills - (covered - needed - has)
+
+
+def _skill_lists(line: str, extractor: SkillExtractor) -> list[tuple[set[str], bool]]:
+    """Split a line into runs of listed skills, and say whether each run offers a choice."""
+    runs = []
+    for mention in extractor.find(line):
+        if runs and LIST_GAP.fullmatch(line, runs[-1][-1][1], mention[0]):
+            runs[-1].append(mention)
+        else:
+            runs.append([mention])
+    lists = []
+    for run in runs:
+        start, end = run[0][0], run[-1][1]
+        is_choice = (
+            any(OR.search(line, a[1], b[0]) for a, b in zip(run, run[1:]))
+            or EXAMPLES.search(line[:start]) is not None
+            or OR_MORE.match(line, end) is not None
+        )
+        lists.append(({skill for _, _, skill in run}, is_choice))
+    return lists
 
 
 def match(resume: str, description: str, extractor: SkillExtractor) -> Match | None:
     """Compare the two texts. Returns None when the job description names no known skill."""
     has = set(extractor.extract(resume))
     required, optional = split_job_skills(description, extractor)
-    required = drop_covered(required, has, description)
-    optional = drop_covered(optional, has, description)
+    required = drop_covered(required, has, description, extractor)
+    optional = drop_covered(optional, has, description, extractor)
     if not required and not optional:
         return None
     total = len(required) + OPTIONAL_WEIGHT * len(optional)

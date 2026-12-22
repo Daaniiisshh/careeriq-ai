@@ -31,12 +31,16 @@ class SkillExtractor:
                 }
             )
 
+    def find(self, text: str) -> list[tuple[int, int, str]]:
+        """Return (start, end, skill) for each mention in `text`, in order."""
+        found = [(*m.span(), self._names[m.group().lower()])
+                 for m in self._names_pattern.finditer(text)]
+        found += [(*m.span(), self._cased[m.group()]) for m in self._cased_pattern.finditer(text)]
+        return sorted(found)
+
     def extract(self, text: str) -> list[str]:
         """Return the skills mentioned in `text`, sorted, each once."""
-        text = re.sub(r"\s+", " ", text)
-        found = {self._names[m.group().lower()] for m in self._names_pattern.finditer(text)}
-        found |= {self._cased[m.group()] for m in self._cased_pattern.finditer(text)}
-        return sorted(found)
+        return sorted({skill for _, _, skill in self.find(re.sub(r"\s+", " ", text))})
 
 
 def _compile(terms: dict[str, str], flags: int = 0) -> re.Pattern:

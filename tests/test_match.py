@@ -67,3 +67,18 @@ def test_one_of_two_alternatives_is_enough(extractor):
 
 def test_both_alternatives_are_missing_when_the_cv_has_neither(extractor):
     assert match("Docker", "Python or SQL", extractor).required_missing == ["Python", "SQL"]
+
+
+@pytest.mark.parametrize(
+    ("description", "missing"),
+    [
+        ("Python, SQL or Spark", []),
+        ("Tools (e.g., SQL, Python, Spark, or BI tools)", []),
+        ("Cloud tools (e.g. Azure, Docker)", ["Azure", "Docker"]),
+        ("Python, SQL and Spark", ["SQL", "Spark"]),
+        ("Python or SQL\nWrite SQL every day", ["SQL"]),
+        ("Python and SQL or Spark", ["SQL", "Spark"]),
+    ],
+)
+def test_lists_that_offer_a_choice(extractor, description, missing):
+    assert match("Python", description, extractor).required_missing == missing
