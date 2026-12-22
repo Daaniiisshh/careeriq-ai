@@ -45,7 +45,7 @@ def score(result: Match) -> str:
     if optional:
         groups += _group("Missing, nice to have", result.optional_missing, "optional")
     return (
-        f'<section class="score" style="--score:{result.score}"><h2>Skill match</h2>'
+        f'<section class="score" role="status" style="--score:{result.score}"><h2>Skill match</h2>'
         f'<div class="number" role="img" aria-label="{result.score}%"></div>'
         f'<div class="track" aria-hidden="true"><i></i></div><p>{counts}.</p>'
         "<p class=\"note\">This measures how many of the advert's skills appear in your CV. "

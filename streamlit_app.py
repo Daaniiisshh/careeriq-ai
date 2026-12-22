@@ -41,7 +41,8 @@ def compare(resume: str, description: str) -> None:
     if result is None:
         st.error(
             "No known skills were found in the job description. "
-            "Paste the full advert, including its requirements."
+            "Paste the full advert, including its requirements.",
+            icon=":material/error:",
         )
         return
     st.session_state["result"] = (result, load_extractor().extract(resume))
@@ -102,14 +103,14 @@ with job_column, st.container(key="job_panel"):
 if st.button("Compare", type="primary", width="stretch"):
     clear_result()
     if upload is None and not pasted.strip():
-        st.error("Add your CV first.")
+        st.error("Add your CV first.", icon=":material/error:")
     elif not description.strip():
-        st.error("Paste a job description first.")
+        st.error("Paste a job description first.", icon=":material/error:")
     else:
         try:
             compare(read_resume(upload.getvalue()) if upload else pasted, description)
         except ResumeError as error:
-            st.error(str(error))
+            st.error(str(error), icon=":material/error:")
 
 resume_skills = st.session_state["result"][1] if "result" in st.session_state else []
 background.html(render.backdrop(list(skill_demand(load_jobs()).index[:63]), set(resume_skills)))

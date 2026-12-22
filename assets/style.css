@@ -114,7 +114,7 @@
   box-shadow: 0 6px 0 var(--edge), 0 0 0 1px var(--line);
 }
 .stButton button:active, [data-testid="stFileUploaderDropzone"] button:active {
-  transform: translateY(4px);
+  transform: translateY(4px) scale(0.97);
   background: var(--panel);
   color: var(--ink);
   box-shadow: 0 0 0 var(--edge), 0 0 0 1px var(--line);
@@ -132,6 +132,10 @@
 .stButton button[kind="primary"] p { font-size: 1.15rem; font-weight: 700; }
 .stButton button[kind="primary"]:hover { color: var(--on-marker); background-position: 0 0; }
 .stButton button[kind="primary"]:active { color: var(--on-marker); }
+
+/* Errors: the only place red is used. */
+[data-testid="stAlertContentError"] { color: light-dark(#ce2c31, #ff8a8d); font-weight: 600; }
+.stAlert:has([data-testid="stAlertContentError"]) { animation: arrive 0.4s var(--spring); }
 
 /* Results */
 .score, .block { margin: 1.5rem 0 0; color: var(--ink); }
@@ -227,7 +231,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .backdrop div, .marked, .number, .track i { animation: none; }
-  .chips li { animation: fade 0.2s backwards; }
+  .chips li, .stAlert:has([data-testid="stAlertContentError"]) { animation: fade 0.2s backwards; }
   .stButton button, .stButton button[kind="primary"], .jobs strong { transition: none; }
   @keyframes fade { from { opacity: 0; } }
 }
