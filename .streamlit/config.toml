@@ -14,13 +14,13 @@ headingFont = "'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif"
 baseRadius = "0.75rem"
 
 [theme.light]
-primaryColor = "#0f766e"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f4f5f5"
+primaryColor = "#7a6200"
+backgroundColor = "#fafafa"
+secondaryBackgroundColor = "#f1f1ef"
 textColor = "#0a0a0b"
 
 [theme.dark]
-primaryColor = "#2dd4bf"
+primaryColor = "#ffe14d"
 backgroundColor = "#0a0a0b"
-secondaryBackgroundColor = "#18191b"
+secondaryBackgroundColor = "#1c1c1f"
 textColor = "#fafafa"

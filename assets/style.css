@@ -1,0 +1,233 @@
+/* The look is a recruiter's highlighter pen: ink, paper and one yellow.
+   light-dark() follows the theme Streamlit sets on the page. */
+.stApp {
+  --marker: #ffe14d;
+  --on-marker: #0a0a0b;
+  --ink: light-dark(#0a0a0b, #fafafa);
+  --ink-2: light-dark(rgb(10 10 11 / 0.66), rgb(250 250 250 / 0.68));
+  --line: light-dark(rgb(10 10 11 / 0.14), rgb(250 250 250 / 0.16));
+  --panel: light-dark(#ffffff, #141416);
+  --edge: light-dark(#0a0a0b, #4a4a50);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-testid="stMainBlockContainer"] {
+  position: relative;
+  z-index: 1;
+  max-width: 68rem;
+  padding-top: 4.5rem;
+}
+
+/* Background: the skills in the collected UAE adverts, drifting past. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.backdrop div {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: light-dark(rgb(10 10 11 / 0.045), rgb(250 250 250 / 0.05));
+  animation: drift 160s linear infinite;
+}
+.backdrop div:nth-child(even) { animation-direction: reverse; animation-duration: 200s; }
+.backdrop span { padding: 0 0.12em; margin-right: 0.45em; }
+.backdrop .has {
+  color: light-dark(rgb(10 10 11 / 0.22), rgb(255 225 77 / 0.32));
+  background: light-dark(rgb(255 225 77 / 0.4), rgb(255 225 77 / 0.06));
+}
+@keyframes drift { to { transform: translateX(-50%); } }
+
+/* Heading */
+.brand { font-weight: 650; font-size: 1rem; margin: 0 0 1.75rem; color: var(--ink); }
+.hero {
+  font-size: clamp(2.6rem, 7vw, 5rem) !important;
+  font-weight: 750 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.045em !important;
+  max-width: 12ch;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead { font-size: 1.15rem; line-height: 1.5; max-width: 46ch; margin: 1.25rem 0 0; color: var(--ink-2); }
+.marked {
+  color: var(--on-marker);
+  padding: 0 0.1em 0.1em;
+  margin: 0 -0.04em;
+  border-radius: 0.08em;
+  line-height: 1;
+  display: inline-block;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 100% 100%;
+  animation: swipe 0.7s 0.35s var(--out) backwards;
+}
+@keyframes swipe { from { background-size: 0 100%; color: var(--ink); } }
+
+/* Input panels */
+.st-key-cv_panel, .st-key-job_panel, .score, .block {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+}
+.st-key-cv_panel, .st-key-job_panel { min-height: 27.5rem; transition: border-color 0.2s; }
+.st-key-example { margin: 0.5rem 0 1.5rem; }
+.st-key-cv_panel:focus-within, .st-key-job_panel:focus-within { border-color: var(--ink-2); }
+[data-testid="stFileUploaderDropzone"] {
+  border: 1.5px dashed var(--line);
+  min-height: 8rem;
+  align-items: center;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--marker); }
+
+/* Buttons sit on a solid edge and travel down onto it when pressed. */
+.stButton button, [data-testid="stFileUploaderDropzone"] button {
+  min-height: 2.9rem;
+  border-radius: 0.8rem;
+  border: 1.5px solid var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--edge), 0 0 0 1px var(--line);
+  transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring), background-color 0.2s;
+}
+.stButton button:hover, [data-testid="stFileUploaderDropzone"] button:hover {
+  transform: translateY(-2px);
+  border-color: var(--edge);
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: 0 6px 0 var(--edge), 0 0 0 1px var(--line);
+}
+.stButton button:active, [data-testid="stFileUploaderDropzone"] button:active {
+  transform: translateY(4px);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--edge), 0 0 0 1px var(--line);
+  transition-duration: 0.08s;
+}
+.stButton button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.stButton button[kind="primary"] {
+  --edge: light-dark(#0a0a0b, #a88f00);
+  min-height: 3.75rem;
+  color: var(--on-marker);
+  background: linear-gradient(100deg, #fff3ac 50%, var(--marker) 50%) 100% 0 / 220% 100%;
+  transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring),
+    background-position 0.5s var(--out);
+}
+.stButton button[kind="primary"] p { font-size: 1.15rem; font-weight: 700; }
+.stButton button[kind="primary"]:hover { color: var(--on-marker); background-position: 0 0; }
+.stButton button[kind="primary"]:active { color: var(--on-marker); }
+
+/* Results */
+.score, .block { margin: 1.5rem 0 0; color: var(--ink); }
+.score h2, .block h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+/* The angle brackets are escaped because Streamlit removes any style that contains one. */
+@property --shown { syntax: "\3c integer\3e "; inherits: false; initial-value: 0; }
+.number {
+  --shown: var(--score);
+  counter-reset: shown var(--shown);
+  font-size: clamp(5rem, 16vw, 10rem);
+  font-weight: 750;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  animation: count 0.8s var(--out) backwards;
+}
+.number::after { content: counter(shown) "%"; }
+@keyframes count { from { --shown: 0; } }
+.track { height: 1.4rem; margin: 1.25rem 0; background: var(--line); border-radius: 0.3rem; overflow: hidden; }
+.track i {
+  display: block;
+  height: 100%;
+  width: calc(var(--score) * 1%);
+  background: var(--marker);
+  transform-origin: left;
+  animation: grow 0.8s var(--out) backwards;
+}
+@keyframes grow { from { transform: scaleX(0); } }
+.score p { font-size: 1.1rem; margin: 0 0 0.35rem; }
+.score .note, .block .note { font-size: 0.95rem; color: var(--ink-2); max-width: 62ch; }
+
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin: 2rem 0 0; }
+.groups h3 { font-size: 1.05rem; font-weight: 650; padding: 0; margin: 0 0 0.75rem; color: var(--ink); }
+.stApp .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.chips li {
+  margin: 0 !important;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1.5px dashed var(--ink-2);
+  animation: arrive 0.4s calc(0.25s + var(--i) * 30ms) var(--spring) backwards;
+}
+.chips.found li { color: var(--on-marker); background: var(--marker); border: 1.5px solid var(--marker); }
+.chips.optional li { font-weight: 500; border-color: var(--line); }
+@keyframes arrive { from { opacity: 0; transform: translateY(-12px) scale(1.08); } }
+
+.stApp .rows { list-style: none; margin: 1rem 0 0; padding: 0; }
+.stApp .rows li { margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.stApp .rows li:first-child { border-top: 0; }
+.demand li { display: grid; grid-template-columns: minmax(7rem, 14rem) 1fr auto; gap: 1rem; align-items: center; }
+.rows + .note { margin-top: 1rem; }
+.demand small, .jobs small { display: block; color: var(--ink-2); font-size: 0.88rem; }
+.demand .track { height: 0.7rem; margin: 0; }
+.demand .count { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.stApp .jobs li { padding: 0; }
+.jobs time { white-space: nowrap; }
+.jobs a {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+.jobs b { font-size: 1.4rem; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.jobs strong {
+  font-weight: 600;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 0 100%;
+  transition: background-size 0.4s var(--out), color 0.2s;
+}
+.jobs a:hover strong, .jobs a:focus-visible strong { background-size: 100% 100%; color: var(--on-marker); }
+.jobs .open { color: var(--ink-2); font-size: 0.92rem; }
+.jobs a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 40rem) {
+  .st-key-cv_panel, .st-key-job_panel, .score, .block { padding: 1.1rem; }
+  .st-key-cv_panel, .st-key-job_panel { min-height: 0; }
+  .demand li { grid-template-columns: 1fr auto; }
+  .demand .track { grid-column: 1 / -1; grid-row: 2; }
+  .jobs a { grid-template-columns: 3.4rem 1fr; }
+  .jobs .open { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop div, .marked, .number, .track i { animation: none; }
+  .chips li { animation: fade 0.2s backwards; }
+  .stButton button, .stButton button[kind="primary"], .jobs strong { transition: none; }
+  @keyframes fade { from { opacity: 0; } }
+}
