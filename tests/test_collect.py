@@ -12,7 +12,10 @@ from careeriq import collect
         ("Data Analyst", "London", False),
         ("Chef", "Dubai", False),
         ("Data Center Technician", "Dubai", False),
+        ("Project Director - Data Centres", "Dubai", False),
         ("Email Marketer", "Dubai", False),
+        ("Backend Engineer (C#, AI Automation)", "Dubai", False),
+        ("Senior Data Engineer (PySpark)", "Dubai", True),
     ],
 )
 def test_is_wanted(title, location, wanted):
@@ -49,3 +52,17 @@ def test_one_failing_board_does_not_stop_the_rest(monkeypatch):
     jobs, failures = collect.collect([{"company": "Acme", "source": "lever", "board": "acme"}])
     assert jobs.empty
     assert failures == ["Acme (lever): 404"]
+
+
+def test_rate_limited_request_is_retried(monkeypatch):
+    def response(status, body=b"{}"):
+        reply = requests.Response()
+        reply.status_code, reply._content = status, body
+        return reply
+
+    replies = iter([response(429), response(200, b'{"jobs": []}')])
+    waits = []
+    monkeypatch.setattr(collect.requests, "get", lambda *args, **kwargs: next(replies))
+    monkeypatch.setattr(collect.time, "sleep", waits.append)
+    assert collect.get_json("https://example.com") == {"jobs": []}
+    assert waits == [10]

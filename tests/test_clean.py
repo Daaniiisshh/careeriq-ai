@@ -56,6 +56,7 @@ def test_min_years(text, years):
         ("Machine Learning Engineer", "ML / AI Engineer"),
         ("Data Platform Engineer", "Data Engineer"),
         ("BI Developer", "Data Analyst"),
+        ("AI Data Analyst", "Data Analyst"),
         ("Data Governance Officer", "Other data role"),
     ],
 )
@@ -66,6 +67,12 @@ def test_role(title, role):
 def test_repeated_ads_and_empty_ads_are_dropped(extractor):
     jobs = clean(raw_jobs({}, {"title": "DATA SCIENTIST"}, {"description": " "}), extractor)
     assert len(jobs) == 1
+
+
+def test_repost_with_a_note_at_the_end_is_dropped(extractor):
+    text = "Python and SQL. " * 80
+    raw = raw_jobs({"description": text}, {"description": text + "Advertised globally."})
+    assert len(clean(raw, extractor)) == 1
 
 
 def test_same_title_with_different_text_is_kept(extractor):

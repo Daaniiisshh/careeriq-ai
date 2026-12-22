@@ -16,9 +16,10 @@ OUTPUT = Path("data/processed/jobs.csv")
 
 CITIES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Al Ain"]
 
-# Checked in order: "Data Science Engineer" should not fall through to a broader role.
+# Checked in order, so "AI Data Analyst" is an analyst rather than an AI engineer.
 ROLES = [
     ("Data Scientist", r"data scien"),
+    ("Data Analyst", r"data analyst"),
     ("ML / AI Engineer", r"\b(machine learning|ml|mlops|ai|llm|nlp|computer vision|"
                          r"artificial intelligence)\b"),
     ("Data Engineer", r"\b(data|analytics) (platform |warehouse )?(engineer|architect)"),
@@ -69,8 +70,10 @@ def clean(raw: pd.DataFrame, extractor: SkillExtractor) -> pd.DataFrame:
     jobs = jobs[(jobs["title"] != "") & (jobs["description"] != "")]
 
     jobs["city"] = jobs["city"].map(standardise_city)
-    # The same ad is often posted twice under different ids.
-    same_ad = jobs[["title", "company", "city", "description"]].apply(lambda c: c.str.lower())
+    # The same ad is often posted twice under different ids, sometimes with a note added at
+    # the end, so only the opening of the text is compared.
+    same_ad = jobs[["title", "company", "city"]].assign(opening=jobs["description"].str[:1000])
+    same_ad = same_ad.apply(lambda column: column.str.lower())
     jobs = jobs[~same_ad.duplicated()].copy()
 
     jobs["role"] = [first_match(ROLES, title, "Other data role") for title in jobs["title"]]

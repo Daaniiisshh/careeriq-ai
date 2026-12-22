@@ -6,6 +6,7 @@ Usage: python -m careeriq.collect
 import csv
 import re
 import sys
+import time
 from datetime import date, datetime, timezone
 from html import unescape
 from pathlib import Path
@@ -16,6 +17,8 @@ import requests
 BOARDS = Path("data/reference/boards.csv")
 OUTPUT = Path("data/raw/jobs.csv")
 TIMEOUT = 30
+# Seconds to wait before each retry when a site asks us to slow down.
+RETRY_WAITS = [10, 20, 40]
 
 COLUMNS = [
     "job_id", "title", "company", "city", "source", "url", "date_posted",
@@ -33,7 +36,7 @@ ROLE = re.compile(
     r"business intelligence|bi|nlp|computer vision|llm)\b",
     re.IGNORECASE,
 )
-NOT_ROLE = re.compile(r"\bdata (cent(er|re)|entry)\b", re.IGNORECASE)
+NOT_ROLE = re.compile(r"\bdata (cent(er|re)s?|entry)\b", re.IGNORECASE)
 
 
 def html_to_text(html: str) -> str:
@@ -44,11 +47,18 @@ def html_to_text(html: str) -> str:
 
 
 def is_wanted(title: str, location: str) -> bool:
+    # Brackets hold side details: "Backend Engineer (C#, AI Automation)" is not an AI role.
+    title = re.sub(r"\([^)]*\)", " ", title)
     return bool(UAE.search(location) and ROLE.search(title) and not NOT_ROLE.search(title))
 
 
 def get_json(url: str, **params):
-    response = requests.get(url, params=params, timeout=TIMEOUT)
+    for wait in [*RETRY_WAITS, None]:
+        response = requests.get(url, params=params, timeout=TIMEOUT)
+        if response.status_code != 429 or wait is None:
+            break
+        asked = response.headers.get("Retry-After", "")
+        time.sleep(min(int(asked), 60) if asked.isdigit() else wait)
     response.raise_for_status()
     return response.json()
 
