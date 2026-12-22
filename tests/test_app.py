@@ -18,7 +18,7 @@ def click(app, label):
 def test_example_gives_a_score(app):
     click(click(app, "Try it with an example"), "Compare")
     assert not app.exception and not app.error
-    assert app.metric[0].value == "63%"  # (9 + 0.5) of (13 + 2) points
+    assert app.metric[0].value == "68%"  # (9 + 0.5) of (12 + 2) points
 
 
 def test_compare_without_a_cv_asks_for_one(app):
