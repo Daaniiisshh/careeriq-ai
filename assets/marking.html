@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerIQ: mark the skills</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --marker: #ffe14d; --on-marker: #0a0a0b;
+  --ink: light-dark(#0a0a0b, #fafafa);
+  --ink-2: light-dark(rgb(10 10 11 / 0.66), rgb(250 250 250 / 0.7));
+  --line: light-dark(rgb(10 10 11 / 0.16), rgb(250 250 250 / 0.18));
+  --page: light-dark(#f4f4f2, #0a0a0b);
+  --panel: light-dark(#ffffff, #161618);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.45rem 0.9rem; cursor: pointer; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.4; cursor: default; }
+button.main { background: var(--marker); color: var(--on-marker); border-color: #0a0a0b; }
+:focus-visible { outline: 3px solid light-dark(#0a0a0b, #ffe14d); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); }
+header > div { max-width: 72rem; margin: auto; padding: 0.6rem 1rem; display: flex; gap: 0.6rem 1rem; align-items: center; flex-wrap: wrap; }
+header strong { margin-right: auto; }
+main { max-width: 72rem; margin: auto; padding: 1.2rem 1rem 4rem; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.2rem; align-items: start; }
+section, aside { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; }
+aside { position: sticky; top: 4.6rem; max-height: calc(100vh - 6rem); overflow: auto; }
+h1 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 0.2rem; }
+h2 { font-size: 1rem; margin: 0 0 0.4rem; }
+p { margin: 0 0 0.8rem; }
+.quiet { color: var(--ink-2); font-size: 0.92rem; }
+#text { white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; margin-top: 1rem; }
+#text::selection, #text *::selection { background: #0a0a0b; color: #ffe14d; }
+mark { background: var(--marker); color: var(--on-marker); border-radius: 3px; padding: 0.05em 0.1em; cursor: pointer; }
+ul { margin: 0 0 0.9rem; padding-left: 1.1rem; }
+#marks { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#marks button { background: var(--marker); color: var(--on-marker); border: 0; padding: 0.15rem 0.55rem; font-weight: 500; text-align: left; overflow-wrap: anywhere; }
+#status { min-height: 1.6em; }
+@media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } aside { position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<header><div>
+  <strong id="place"></strong>
+  <button id="back">Back</button>
+  <button id="done" class="main">Done, next advert</button>
+  <button id="save">Save my marks</button>
+</div></header>
+<main>
+  <section>
+    <h1 id="title"></h1>
+    <p id="intro" class="quiet"></p>
+    <div id="text" lang="en"></div>
+  </section>
+  <aside>
+    <h2>Your marks here</h2>
+    <p id="status" class="quiet" role="status"></p>
+    <ul id="marks"></ul>
+    <button id="add">Mark selected words</button>
+    <h2 style="margin-top:1.2rem">Mark</h2>
+    <ul class="quiet">
+      <li>Every skill the job asks for, or that the person will use</li>
+      <li>Tools, programming languages, methods and technical tasks</li>
+      <li>Spoken languages, and ways of working such as Agile or stakeholder management</li>
+    </ul>
+    <h2>Do not mark</h2>
+    <ul class="quiet">
+      <li>Personal qualities, such as teamwork or curiosity</li>
+      <li>Job titles, degrees and years of experience</li>
+      <li>Words that only describe the company or its products</li>
+    </ul>
+    <p class="quiet">Mark only the skill's name, not the whole sentence. If you are unsure, ask: would I write this under Skills on a CV?</p>
+  </aside>
+</main>
+<script id="data" type="application/json">__ADS__</script>
+<script>
+const PRACTICE = {
+  id: "practice", title: "Practice advert (made up)",
+  text: "About us\nWe are a machine learning company based in Dubai.\n\nWhat you will do\nBuild sales reports in Excel and keep our customer database clean.\nPresent your findings to managers.\n\nWhat you need\n2 years of experience as an analyst\nStrong SQL and good teamwork\nArabic is a plus",
+  expected: ["Excel", "SQL", "Arabic"],
+};
+const ads = [PRACTICE, ...JSON.parse(document.getElementById("data").textContent)];
+const KEY = "careeriq-marks-v1";
+const $ = id => document.getElementById(id);
+let state = { at: 0, ads: {} }, canStore = true, confirmEmpty = false;
+try { state = JSON.parse(localStorage.getItem(KEY)) || state; } catch { canStore = false; }
+const entry = ad => state.ads[ad.id] ??= { done: false, phrases: [] };
+
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { canStore = false; }
+}
+const isWord = c => c !== undefined && /[\p{L}\p{N}_]/u.test(c);
+// Names of one or two letters, such as R, only match with the same capitals.
+const same = (a, b) => a.length <= 2 ? a === b : a.toLowerCase() === b.toLowerCase();
+
+function spans(text, phrases) {
+  const found = [];
+  for (const phrase of phrases)
+    for (let i = 0; i + phrase.length <= text.length; i++)
+      if (same(phrase, text.slice(i, i + phrase.length)) &&
+          !(isWord(phrase[0]) && isWord(text[i - 1])) &&
+          !(isWord(phrase.at(-1)) && isWord(text[i + phrase.length])))
+        found.push([i, i + phrase.length, phrase]);
+  found.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  let end = 0;
+  return found.filter(s => s[0] >= end && (end = s[1]));
+}
+
+function show(message = "") {
+  const ad = ads[state.at], mine = entry(ad), box = $("text");
+  $("place").textContent = state.at
+    ? `Advert ${state.at} of ${ads.length - 1}, ${ads.slice(1).filter(a => entry(a).done).length} done`
+    : "Practice first";
+  $("title").textContent = ad.title;
+  $("intro").textContent = state.at
+    ? "Select each skill with your mouse. Click a yellow mark to remove it."
+    : "Try it: hold the mouse button and drag across a skill, then let go. It turns yellow. Click it again to remove it. When you think you have them all, press the yellow button.";
+  $("done").textContent = state.at === 0 ? "Check my practice" : state.at === ads.length - 1 ? "Done" : "Done, next advert";
+  $("back").disabled = state.at === 0;
+  box.replaceChildren();
+  let from = 0;
+  for (const [a, b, phrase] of spans(ad.text, mine.phrases)) {
+    box.append(ad.text.slice(from, a));
+    const el = document.createElement("mark");
+    el.textContent = ad.text.slice(a, b);
+    el.title = "Click to remove";
+    el.onclick = () => { if (getSelection().isCollapsed) remove(phrase); };
+    box.append(el);
+    from = b;
+  }
+  box.append(ad.text.slice(from));
+  $("marks").replaceChildren(...mine.phrases.map(phrase => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.textContent = phrase + " ×";
+    b.setAttribute("aria-label", "Remove " + phrase);
+    b.onclick = () => remove(phrase);
+    li.append(b);
+    return li;
+  }));
+  $("status").textContent = message || (mine.phrases.length ? `${mine.phrases.length} marked` : "Nothing marked yet");
+  if (!canStore) $("status").textContent += ". This browser cannot remember your marks, so press Save my marks before you close the page.";
+}
+
+function remove(phrase) {
+  const mine = entry(ads[state.at]);
+  mine.phrases = mine.phrases.filter(p => p !== phrase);
+  store();
+  show(`Removed ${phrase}`);
+}
+
+function markSelection() {
+  const selection = getSelection(), box = $("text"), text = ads[state.at].text;
+  if (!selection.rangeCount || selection.isCollapsed) return;
+  const range = selection.getRangeAt(0);
+  if (!box.contains(range.startContainer) || !box.contains(range.endContainer)) return;
+  const before = document.createRange();
+  before.selectNodeContents(box);
+  before.setEnd(range.startContainer, range.startOffset);
+  let a = before.toString().length, b = a + range.toString().length;
+  const edge = /[\s,;:()"“”•*]/;
+  while (a < b && edge.test(text[a])) a++;
+  while (b > a && (edge.test(text[b - 1]) || (text[b - 1] === "." && !isWord(text[b])))) b--;
+  selection.removeAllRanges();
+  if (a >= b) return;
+  // A drag that stops halfway through a word takes the whole word.
+  while (isWord(text[a]) && isWord(text[a - 1])) a--;
+  while (isWord(text[b - 1]) && isWord(text[b])) b++;
+  const phrase = text.slice(a, b), mine = entry(ads[state.at]);
+  if (phrase.includes("\n") || phrase.length > 60) return show("That is too long. Select only the skill's name.");
+  if (mine.phrases.some(p => same(p, phrase))) return show(`${phrase} is already marked`);
+  mine.phrases.push(phrase);
+  store();
+  show(`Marked ${phrase}`);
+}
+
+function go(to) {
+  state.at = to;
+  confirmEmpty = false;
+  store();
+  show();
+  scrollTo(0, 0);
+}
+
+$("text").addEventListener("mouseup", () => setTimeout(markSelection));
+$("add").addEventListener("mousedown", e => e.preventDefault());
+$("add").onclick = markSelection;
+$("back").onclick = () => go(state.at - 1);
+$("done").onclick = () => {
+  const ad = ads[state.at], mine = entry(ad);
+  if (state.at === 0 && !mine.done) {
+    const missed = PRACTICE.expected.filter(e => !mine.phrases.some(p => p.toLowerCase().includes(e.toLowerCase())));
+    const company = mine.phrases.some(p => /machine learning/i.test(p));
+    if (missed.length) return show(`Not yet. You still need: ${missed.join(", ")}`);
+    if (company) return show("Remove machine learning. Here it only describes the company, and the job does not ask for it.");
+    mine.done = true;
+    store();
+    $("done").textContent = "Start the real adverts";
+    $("status").textContent = "Correct. Excel, SQL and Arabic are what the job asks for.";
+    return;
+  }
+  if (state.at && !mine.phrases.length && !confirmEmpty) {
+    confirmEmpty = true;
+    return show("Nothing is marked. If this advert really names no skills, press the button again.");
+  }
+  confirmEmpty = false;
+  mine.done = true;
+  if (state.at < ads.length - 1) return go(state.at + 1);
+  store();
+  show("That was the last advert. Press Save my marks.");
+};
+$("save").onclick = () => {
+  const marks = {};
+  for (const ad of ads.slice(1)) if (entry(ad).done) marks[ad.id] = entry(ad).phrases;
+  const count = Object.keys(marks).length;
+  if (!count) return show("Finish at least one advert first, then save.");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(marks, null, 1)], { type: "application/json" }));
+  link.download = "my_marks.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  show(`Saved ${count} finished ${count === 1 ? "advert" : "adverts"} as my_marks.json, in your Downloads folder.`);
+};
+show();
+</script>
+</body>
+</html>

@@ -20,6 +20,30 @@ Known limits:
 - A skill counts wherever it is named, whatever the level or years of experience.
 - The list of closest jobs compares skills only and ignores seniority.
 
+## Use it as an API
+
+`api.py` offers the same matching to other programs.
+
+| Request | What it returns |
+|---|---|
+| `POST /match` | The match for a CV and a job description, both sent as text |
+| `POST /match/file` | The same, for a CV sent as a PDF or Word file |
+| `GET /skills/demand` | The skills that the most collected adverts mention |
+| `GET /health` | Whether the service is running |
+
+It has no login and no rate limit yet, so it should not be put on the internet as it is.
+
+## How accurate it is
+
+Not measured yet. `accuracy.py` picks 30 random adverts and writes a page where a person marks
+the skills by hand, without seeing the program's answers. It then reports:
+
+- Precision: of the skills the program reported, how many the person also marked.
+- Recall: of the skills the person marked, how many the program found.
+
+The skills list was improved using adverts from this same dataset, so the first score
+will be higher than it would be on new adverts.
+
 ## Data
 
 | File | What it is |
@@ -42,6 +66,9 @@ pip install -e ".[dev]"
 streamlit run streamlit_app.py  # opens the app
 python -m careeriq.collect      # adds new ads to data/raw/jobs.csv
 python -m careeriq.clean        # writes data/processed/jobs.csv
+uvicorn careeriq.api:app --reload      # API, with a test page at http://127.0.0.1:8000/docs
+python -m careeriq.accuracy page       # writes data/raw/mark_the_skills.html
+python -m careeriq.accuracy score my_marks.json
 pytest
 ```
 

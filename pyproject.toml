@@ -16,7 +16,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+api = ["fastapi>=0.115", "python-multipart>=0.0.18", "uvicorn>=0.30"]
+dev = ["careeriq[api]", "httpx>=0.27", "pytest>=8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
